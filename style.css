@@ -1,0 +1,147 @@
+/* ===== ▼ 色の設定(ここを変えると見た目が変わります) ===== */
+:root {
+  --sea-color: #16222e;      /* 画像の外側の色。country.png の海の色と同じにする */
+  --panel-color: rgba(18, 20, 22, 0.9);
+  --line-color: #3a3f44;
+  --text-color: #e8e6e1;
+  --sub-text-color: #9a9ea1;
+  --accent-color: #c9a45c;   /* 選択中の表示モードの色 */
+  --button-size: 52px;       /* ボタンの大きさ(44px以上がおすすめ) */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #121416;
+  color: var(--text-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+}
+
+/* 地図は画面いっぱいに表示 */
+#map {
+  position: fixed;
+  inset: 0;
+  background: var(--sea-color);
+}
+
+/* Leaflet の標準の背景色を上書き */
+#map.leaflet-container {
+  background: var(--sea-color);
+  font-family: inherit;
+}
+
+/* ===== 画面の端のパネル ===== */
+.panel {
+  position: fixed;
+  z-index: 1000;             /* 地図より手前に表示 */
+  background: var(--panel-color);
+  border: 1px solid var(--line-color);
+  border-radius: 4px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.panel-top {
+  top: calc(12px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  max-width: calc(100% - 24px);
+  padding: 10px 14px;
+  border-top: 3px solid var(--accent-color);
+}
+
+.panel-top h1 {
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.modes {
+  display: flex;
+  gap: 4px;
+}
+
+.modes span {
+  font-size: 13px;
+  padding: 3px 10px;
+  color: var(--sub-text-color);
+  border-bottom: 2px solid var(--line-color);
+}
+
+.modes span.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+  font-weight: bold;
+}
+
+.panel-info {
+  left: calc(12px + env(safe-area-inset-left));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--sub-text-color);
+}
+
+.panel-info b {
+  color: var(--text-color);
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;  /* 数字の幅をそろえる */
+}
+
+/* ===== ボタン ===== */
+.buttons {
+  position: fixed;
+  z-index: 1000;
+  right: calc(12px + env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buttons button {
+  width: var(--button-size);
+  height: var(--button-size);
+  font-family: inherit;
+  font-size: 24px;
+  color: var(--text-color);
+  background: var(--panel-color);
+  border: 1px solid var(--line-color);
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: manipulation;  /* 連続タップで画面が拡大するのを防ぐ */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.buttons button:active {
+  background: #33383d;
+}
+
+.buttons #zoom-home {
+  font-size: 14px;
+}
+
+/* ===== お知らせ ===== */
+#notice {
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(100px + env(safe-area-inset-top));
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* マーカーを押した時の吹き出し(将来の機能用) */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #1b1e21;
+  color: var(--text-color);
+}

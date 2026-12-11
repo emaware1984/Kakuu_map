@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- ▼ ブラウザのタブに出る名前 -->
+  <title>ヴェルナ共和国 公式地図</title>
+
+  <!-- 地図ライブラリ Leaflet(無料)。この2行は変更しないでください -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 地図が表示される場所 -->
+  <div id="map"></div>
+
+  <!-- 左上:タイトルと表示モード -->
+  <header class="panel panel-top">
+    <!-- ▼ 画面に出る地図のタイトル -->
+    <h1>ヴェルナ共和国 公式地図</h1>
+    <div class="modes">
+      <span data-level="country">国全体</span>
+      <span data-level="region">地方・州</span>
+      <span data-level="city">都市</span>
+    </div>
+  </header>
+
+  <!-- 左下:倍率と座標 -->
+  <div class="panel panel-info">
+    <div>倍率 <b id="scale-text">-</b></div>
+    <div>中央 <b id="center-text">-</b></div>
+    <div>タップ <b id="tap-text">-</b></div>
+  </div>
+
+  <!-- 右下:操作ボタン -->
+  <div class="buttons">
+    <button type="button" id="zoom-in" aria-label="拡大">+</button>
+    <button type="button" id="zoom-out" aria-label="縮小">−</button>
+    <button type="button" id="zoom-home" aria-label="国全体を表示">全体</button>
+  </div>
+
+  <!-- お知らせ(画像が見つからない時などに表示) -->
+  <div id="notice" class="panel" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
